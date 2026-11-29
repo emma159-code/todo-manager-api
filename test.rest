@@ -1,0 +1,35 @@
+
+POST http://localhost:3000/tasks
+Content-Type: application/json
+
+{
+    "title": "Study JavaScript",
+    "description": "Practice Node.js and Express"
+}
+
+###
+GET http://localhost:3000/tasks
+
+
+###
+PUT http://localhost:3000/tasks/2
+Content-Type: application/json
+
+{
+    "title": "Learn Node.js",
+    "description": "Build REST APIs with Express",
+    "completed": true
+}
+
+
+### Update only part of a task
+PATCH http://localhost:3000/tasks/2
+Content-Type: application/json
+
+{
+    "completed": true
+}
+
+
+### Delete a task
+DELETE http://localhost:3000/tasks/2
