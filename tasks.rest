@@ -1,0 +1,184 @@
+### Get all tasks
+GET http://localhost:5500/tasks
+
+
+### Get task by ID
+GET http://localhost:5500/tasks/1
+
+### Create a task
+POST http://localhost:5500/tasks
+Content-Type: application/json
+
+{
+    "title": "Learn Prisma",
+    "description": "Practice CRUD with PostgreSQL",
+    "priority": "HIGH"
+}
+
+### Update a task
+PUT http://localhost:5500/tasks/3
+Content-Type: application/json
+
+{
+    "title": "Learn Prisma ORM",
+    "description": "Practice PostgreSQL",
+    "completed": true,
+    "priority": "HIGH"
+}
+
+### Partially update a task
+PATCH http://localhost:5500/tasks/3
+Content-Type: application/json
+
+{
+    "completed": false
+}
+
+### Delete a task
+DELETE http://localhost:5500/tasks/4
+
+#### Create another task
+POST http://localhost:5500/tasks
+Content-Type: application/json
+
+{
+    "title": "Study Node.js",
+    "description": "Practice Express",
+    "priority": "HIGH"
+}
+
+#### Create a task without title
+POST http://localhost:5500/tasks
+Content-Type: application/json
+
+{
+    "description": "Practice Express"
+}
+
+#### Create a task without description
+POST http://localhost:5500/tasks
+Content-Type: application/json
+
+{
+    "title": "Study React",
+    "priority": "URGENT"
+}
+
+### Register a new user
+POST http://localhost:5500/auth/register
+Content-Type: application/json
+
+{
+    "name": "Emmanuella",
+    "email": "emma@example.com",
+    "password": "MyPassword123"
+}
+
+### Register a new user
+POST http://localhost:5500/auth/register
+Content-Type: application/json
+
+{
+    "name": "john",
+    "email": "john@example.com",
+    "password": "Password321"
+}
+
+### Login user
+POST http://localhost:5500/auth/login
+Content-Type: application/json
+
+{
+    "email": "emma@example.com",
+    "password": "MyPassword123"
+}
+
+### Login user3
+POST http://localhost:5500/auth/login
+Content-Type: application/json
+
+{
+    "email": "john@example.com",
+    "password": "Password321"
+}
+
+### Get all tasks with token user1
+GET http://localhost:5500/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3MjE1NDk0LCJleHAiOjE3OTczMDE4OTR9.6zmJ8msTZzijX4j05PCYA8UHeE7BoP1-3bhz_uVEUS0
+
+### Get all tasks with token user2
+GET http://localhost:5500/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzk3MjE2MDI4LCJleHAiOjE3OTczMDI0Mjh9.7BYMPETOOWJ3L_9b8Qrau1gsfSrANqpu1ek2X4Gnex8
+
+### Get all tasks with token user3
+GET http://localhost:5500/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiaWF0IjoxNzk3MjE2MDI4LCJleHAiOjE3OTczMDI0Mjh9.7BYMPETOOWJ3L_9b8Qrau1gsfSrANqpu1ek2X4Gnex8
+
+### Create task
+POST http://localhost:5500/tasks/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3MjE1NDk0LCJleHAiOjE3OTczMDE4OTR9.6zmJ8msTZzijX4j05PCYA8UHeE7BoP1-3bhz_uVEUS0
+
+{
+    "title": "Learn express",
+    "description": "Practice express routing and middleware",
+    "priority": "HIGH"
+}
+
+### Update my task
+PUT http://localhost:5500/tasks/5
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3MjE1NDk0LCJleHAiOjE3OTczMDE4OTR9.6zmJ8msTZzijX4j05PCYA8UHeE7BoP1-3bhz_uVEUS0
+
+{
+    "title": "Learn Prisma and PostgreSQL",
+    "description": "Practice CRUD operations",
+    "completed": true,
+    "priority": "HIGH"
+}
+
+### Delete my task
+DELETE http://localhost:5500/tasks/5
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3MjE1NDk0LCJleHAiOjE3OTczMDE4OTR9.6zmJ8msTZzijX4j05PCYA8UHeE7BoP1-3bhz_uVEUS0
+
+### Create task with invalid data
+POST http://localhost:5500/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3MjE1NDk0LCJleHAiOjE3OTczMDE4OTR9.6zmJ8msTZzijX4j05PCYA8UHeE7BoP1-3bhz_uVEUS0
+
+{
+    "title": "",
+    "description": "Testing validation",
+    "priority": "URGENT"
+}
+
+#### Create task with valid data
+POST http://localhost:5500/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3MjE1NDk0LCJleHAiOjE3OTczMDE4OTR9.6zmJ8msTZzijX4j05PCYA8UHeE7BoP1-3bhz_uVEUS0
+
+
+{
+    "title": "Learn Zod",
+    "description": "Practice data validation",
+    "priority": "HIGH"
+}
+
+#### Register a new user with invalid email
+POST http://localhost:5500/auth/register
+Content-Type: application/json
+
+{
+    "name": "A",
+    "email": "invalid-email",
+    "password": "123"
+}
+
+#### Login user with invalid credentials
+POST http://localhost:5500/auth/login
+Content-Type: application/json
+
+{
+    "email": "invalid-email",
+    "password": ""
+}

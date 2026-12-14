@@ -1,0 +1,1 @@
+mongodb+srv://ameyinha_db_user:xusYNqKk2i7Nw6Uv@cluster0.rsxdedm.mongodb.net/

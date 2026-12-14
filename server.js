@@ -1,122 +1,45 @@
+import express from "express";
+import connectDB from "./config/db.js";
 
-const express = require("express");
+import taskRoutes from "./routes/taskRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+
+import errorMiddleware from "./middleware/errorMiddleware.js";
 
 const app = express();
 
+// Middleware
 app.use(express.json());
 
-let tasks = [
-    {
-        id: 1,
-        title: "Study React",
-        description: "Practice components",
-        completed: false
-    },
-    {
-        id: 2,
-        title: "Learn Node.js",
-        description: "Understand Express",
-        completed: false
-    }
-];
-
+// Home route
 app.get("/", (req, res) => {
-    res.send("Todo Manager API is running!");
-});
-
-app.get("/tasks", (req, res) => {
-    res.json(tasks);
-});
-
-
-app.get("/tasks/:id", (req, res) => {
-    const id = parseInt(req.params.id);
-
-    const task = tasks.find(task => task.id === id);
-
-    if (!task) {
-        return res.status(404).json({
-            message: "Task not found"
-        });
-    }
-
-    res.json(task);
-});
-
-
-app.post("/tasks", (req, res) => {
-
-    const newTask = {
-        id: tasks.length + 1,
-        title: req.body.title,
-        description: req.body.description,
-        completed: false
-    };
-
-    tasks.push(newTask);
-
-    res.status(201).json(newTask);
-});
-
-
-app.put("/tasks/:id", (req, res) => {
-
-    const id = parseInt(req.params.id);
-
-    const task = tasks.find(task => task.id === id);
-
-    if (!task) {
-        return res.status(404).json({
-            message: "Task not found"
-        });
-    }
-
-    task.title = req.body.title;
-    task.description = req.body.description;
-    task.completed = req.body.completed;
-
-    res.json(task);
-});
-
-app.patch("/tasks/:id", (req, res) => {
-
-    const id = parseInt(req.params.id);
-
-    const task = tasks.find(task => task.id === id);
-
-    if (!task) {
-        return res.status(404).json({
-            message: "Task not found"
-        });
-    }
-
-    Object.assign(task, req.body);
-
-    res.json(task);
-});
-
-
-app.delete("/tasks/:id", (req, res) => {
-
-    const id = parseInt(req.params.id);
-
-    const taskIndex = tasks.findIndex(task => task.id === id);
-
-    if (taskIndex === -1) {
-        return res.status(404).json({
-            message: "Task not found"
-        });
-    }
-
-    tasks.splice(taskIndex, 1);
-
-    res.json({
-        message: "Task deleted successfully"
+    res.status(200).json({
+        message: "Todo Manager API is running!"
     });
 });
 
+// Authentication routes
+app.use("/auth", authRoutes);
 
+// Task routes
+app.use("/tasks", taskRoutes);
 
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
-});
+// Error handling middleware
+app.use(errorMiddleware);
+
+// Start server
+const startServer = async () => {
+    try {
+        await connectDB();
+
+        app.listen(5500, () => {
+            console.log("Server running on port 5500");
+        });
+
+    } catch (error) {
+        console.error("Failed to start server:", error);
+        process.exit(1);
+    }
+};
+
+startServer();
